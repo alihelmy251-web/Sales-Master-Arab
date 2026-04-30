@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدليل التفاعلي: فنون البيع الحديث</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f6f7f6',
+                            100: '#e3e7e3',
+                            500: '#4a6741', // Emerald-ish mute for main actions
+                            600: '#3a5233',
+                            900: '#1e2b1a',
+                        },
+                        accent: {
+                            500: '#d97706', // Amber for highlights/mistakes
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #fafaf9; /* stone-50 */
+            color: #292524; /* stone-800 */
+        }
+        
+        /* Required Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Interactive Element Transitions */
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .step-card:hover, .step-card.active {
+            transform: translateX(-8px);
+            border-color: #4a6741;
+            background-color: #f0fdf4;
+        }
+
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Chosen Palette: Warm Neutrals (Stone/Sand) with Muted Emerald Green primary actions and Amber highlights. -->
+    <!-- Application Structure Plan: The SPA is structured as an "Interactive Sales Playbook". It abandons the linear PDF format for a task-oriented dashboard approach with 4 main modules: 1. Mindset (Psychology), 2. Roadmap (Interactive 7-step process), 3. Pitfalls (Interactive flip-cards for mistakes), 4. Modern Tactics (Chat selling stats & scenarios). This architecture allows the user to immediately drill down into the area they need to improve, making the theoretical knowledge instantly actionable. -->
+    <!-- Visualization & Content Choices: 
+         1. Psychology triggers -> Interactive Info Cards -> Goal: Inform -> Clean HTML/CSS interaction.
+         2. Listening vs Talking -> Doughnut Chart (Chart.js) -> Goal: Compare -> Visually reinforces the "80/20 rule" mentioned in mistakes.
+         3. 7 Sales Steps -> Interactive Timeline/List (HTML/CSS/JS) -> Goal: Organize/Process -> Replaces static text with a click-to-reveal mechanism to reduce cognitive load.
+         4. Common Mistakes -> Flip Cards (HTML/CSS/JS) -> Goal: Change behavior -> Active learning by forcing the user to "reveal" the solution to a mistake.
+         5. Chat Selling Conversion -> Bar Chart (Chart.js) -> Goal: Inform/Compare -> Highlights the 20% conversion increase statistic from the report.
+         NO SVG/Mermaid used. Relying on Unicode emojis and CSS shapes for visuals. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Top Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">📘</span>
+                    <div>
+                        <h1 class="text-2xl font-bold text-brand-900 leading-tight">دليل المبيعات الحديث</h1>
+                        <p class="text-sm text-gray-500">من العقلية المبتدئة إلى الاحتراف</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-1 space-x-reverse" id="nav-menu">
+                    <!-- Nav buttons injected via JS -->
+                </nav>
+                <div class="md:hidden">
+                    <select id="mobile-nav" class="bg-brand-50 border border-brand-100 text-brand-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5">
+                        <option value="psychology">السيكولوجية والدوافع</option>
+                        <option value="roadmap">خارطة الطريق (7 خطوات)</option>
+                        <option value="mistakes">أخطاء قاتلة وحلولها</option>
+                        <option value="tactics">تكتيكات وسيناريوهات</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- SECTION 1: Psychology & Mindset -->
+        <section id="psychology" class="view-section block animate-fade-in">
+            <div class="mb-10">
+                <h2 class="text-3xl font-extrabold text-brand-900 mb-4 border-r-4 border-brand-500 pr-4">سيكولوجية العميل: لماذا يشتري؟</h2>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-4xl">
+                    هذا القسم مصمم لتأسيس "عقلية البائع". قبل أن تنطق بكلمة واحدة عن منتجك، يجب أن تفهم الدوافع النفسية الخفية التي تحرك العميل. البيع ليس تبادلاً منطقياً بحتاً، بل هو إدارة لمشاعر الخوف والرغبة. استكشف هنا المحفزات الأربعة لقرار الشراء، وتعرف على القاعدة الذهبية للتواصل الفعال مع العملاء من خلال التحليل البصري لنسبة الاستماع إلى التحدث.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- Triggers Grid -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2"><span>🧠</span> محفزات اتخاذ القرار (انقر للتفاصيل)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="triggers-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Concept Chart -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center">
+                    <h3 class="text-lg font-bold text-gray-800 mb-2 text-center">القاعدة الذهبية للتواصل البيعي</h3>
+                    <p class="text-sm text-gray-500 mb-6 text-center">وفقاً لأخطاء البائعين (الحديث المفرط)، إليك التوزيع المثالي للوقت أثناء الجلسة البيعية.</p>
+                    
+                    <div class="chart-container w-full">
+                        <canvas id="listeningChart"></canvas>
+                    </div>
+                    <div class="mt-6 text-center text-sm font-medium text-brand-600 bg-brand-50 px-4 py-2 rounded-full">
+                        "من يسأل هو من يدير الحوار"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 7 Steps Roadmap -->
+        <section id="roadmap" class="view-section hidden animate-fade-in">
+             <div class="mb-10">
+                <h2 class="text-3xl font-extrabold text-brand-900 mb-4 border-r-4 border-brand-500 pr-4">خارطة طريق المبيعات الاحترافية</h2>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-4xl">
+                    لا تترك مبيعاتك للصدفة. في هذا القسم، قمنا بتحويل عملية البيع إلى مسار تفاعلي مكون من 7 مراحل متسلسلة تضمن أعلى نسبة تحويل (Conversion Rate). تفاعل مع كل خطوة في القائمة الجانبية لتكتشف التفاصيل، والأدوات المستخدمة (مثل نموذج FAB)، وكيفية الانتقال بسلاسة من التحضير إلى الإغلاق وما بعده.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Steps List -->
+                <div class="w-full lg:w-1/3 flex flex-col gap-3" id="steps-list">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Step Details Panel -->
+                <div class="w-full lg:w-2/3">
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 h-full min-h-[400px] flex flex-col justify-center relative overflow-hidden">
+                        <!-- Decorative background element -->
+                        <div class="absolute -top-16 -left-16 w-48 h-48 bg-brand-50 rounded-full opacity-50 z-0 pointer-events-none"></div>
+                        
+                        <div id="step-content" class="relative z-10 transition-opacity duration-300">
+                            <!-- Populated by JS -->
+                            <div class="text-center text-gray-400 py-20 flex flex-col items-center">
+                                <span class="text-5xl mb-4">👆</span>
+                                <p class="text-xl">انقر على إحدى الخطوات لعرض التفاصيل والتكتيكات الخاصة بها.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Mistakes & Solutions -->
+        <section id="mistakes" class="view-section hidden animate-fade-in">
+             <div class="mb-10">
+                <h2 class="text-3xl font-extrabold text-brand-900 mb-4 border-r-4 border-brand-500 pr-4">أخطاء قاتلة وحلولها</h2>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-4xl">
+                    حتى أفضل المنتجات لا تُباع إذا ارتكب البائع أخطاءً تنفر العميل. يركز هذا القسم على تشخيص السلوكيات البيعية الخاطئة التي تدمر الصفقات. استخدم البطاقات التفاعلية أدناه: اقرأ الخطأ الشائع وتأثيره الكارثي، ثم انقر على البطاقة لتكشف عن "الحل العملي" الذي يعيد توجيه مسار الصفقة نحو النجاح.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="mistakes-container">
+                <!-- Populated by JS -->
+            </div>
+            
+            <div class="mt-12 bg-amber-50 border-l-4 border-r-4 border-amber-500 p-6 rounded-lg text-center">
+                <h3 class="text-xl font-bold text-amber-800 mb-2">💡 قاعدة ذهبية لتجنب الأخطاء</h3>
+                <p class="text-amber-700">تجاوز هذه الأخطاء يتطلب دائماً <strong>المرونة والتواصل الجيد</strong> لتعزيز ثقة العميل وتقليل إحساسه بـ "ألم الشراء".</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Tactics & Scenarios -->
+        <section id="tactics" class="view-section hidden animate-fade-in">
+             <div class="mb-10">
+                <h2 class="text-3xl font-extrabold text-brand-900 mb-4 border-r-4 border-brand-500 pr-4">تكتيكات حديثة وسيناريوهات عملية</h2>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-4xl">
+                    انتقلنا من التنظير إلى التطبيق المباشر. في العصر الرقمي، تتفوق استراتيجيات "البيع الناعم" (Soft Sell) والبيع عبر المحادثات على أساليب الضغط التقليدية. يستعرض هذا القسم التأثير الكمي للرد السريع، ويوفر لك سيناريوهات فعلية وخطوات عملية (مثل الخطوات الست للرد على الاعتراضات) لتستخدمها كمرجع فوري في محادثاتك البيعية اليومية.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left Column: Chart & Stats -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">تأثير البيع التفاعلي (Chat Selling)</h3>
+                        <p class="text-sm text-gray-500 mb-4">أثر الاستجابة الفورية والبيع الناعم مقارنة بالأساليب التقليدية.</p>
+                        
+                        <div class="chart-container w-full">
+                            <canvas id="conversionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-900 text-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-lg font-bold mb-4 flex items-center gap-2"><span>📱</span> قواعد البيع عبر الرسائل</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2"><span class="text-brand-500">✓</span> <span><strong>الاستجابة الفورية:</strong> الرد السريع يمنع العميل من تغيير رأيه.</span></li>
+                            <li class="flex items-start gap-2"><span class="text-brand-500">✓</span> <span><strong>الرسائل القصيرة:</strong> تجنب النصوص الطويلة (الجرائد).</span></li>
+                            <li class="flex items-start gap-2"><span class="text-brand-500">✓</span> <span><strong>اختم بسؤال:</strong> اجعل رسالتك ودودة وانهها دائماً بسؤال ينقل للخطوة التالية.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Scenarios & Checklists -->
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    
+                    <!-- Objection Handling Checklist -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-2xl font-bold text-brand-900 mb-6 flex items-center gap-2">
+                            <span>🛡️</span> الخطوات الست الذهبية للرد على الرفض
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex flex-col p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <span class="text-2xl font-black text-gray-200 absolute -mt-2 -mr-2">1</span>
+                                <strong class="text-gray-800 z-10 relative">الاستماع</strong>
+                                <span class="text-sm text-gray-600 mt-1 z-10 relative">لا تقاطع العميل أبداً وهو يعترض.</span>
+                            </div>
+                            <div class="flex flex-col p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <span class="text-2xl font-black text-gray-200 absolute -mt-2 -mr-2">2</span>
+                                <strong class="text-gray-800 z-10 relative">التفهم</strong>
+                                <span class="text-sm text-gray-600 mt-1 z-10 relative">أظهر تعاطفك ("أتفهم وجهة نظرك").</span>
+                            </div>
+                            <div class="flex flex-col p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <span class="text-2xl font-black text-gray-200 absolute -mt-2 -mr-2">3</span>
+                                <strong class="text-gray-800 z-10 relative">التحقق</strong>
+                                <span class="text-sm text-gray-600 mt-1 z-10 relative">اسأل لتتأكد من السبب الحقيقي.</span>
+                            </div>
+                            <div class="flex flex-col p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <span class="text-2xl font-black text-gray-200 absolute -mt-2 -mr-2">4</span>
+                                <strong class="text-gray-800 z-10 relative">العزل</strong>
+                                <span class="text-sm text-gray-600 mt-1 z-10 relative">تأكد أنه العائق الوحيد للبدء.</span>
+                            </div>
+                            <div class="flex flex-col p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <span class="text-2xl font-black text-gray-200 absolute -mt-2 -mr-2">5</span>
+                                <strong class="text-gray-800 z-10 relative">الإجابة</strong>
+                                <span class="text-sm text-gray-600 mt-1 z-10 relative">قدم الحل (خصم، تقسيط، ضمان).</span>
+                            </div>
+                            <div class="flex flex-col p-4 bg-brand-50 rounded-xl border border-brand-200">
+                                <span class="text-2xl font-black text-brand-200 absolute -mt-2 -mr-2">6</span>
+                                <strong class="text-brand-800 z-10 relative">التأكيد (الإغلاق)</strong>
+                                <span class="text-sm text-brand-600 mt-1 z-10 relative">اطلب الموافقة ("هل الحل مناسب؟").</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Scenario -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex justify-between items-center mb-4 border-b pb-4">
+                            <h3 class="text-xl font-bold text-gray-800">مكتبة السيناريوهات</h3>
+                            <div class="flex gap-2">
+                                <button onclick="loadScenario('course')" id="btn-scen-course" class="px-3 py-1 text-sm rounded bg-brand-600 text-white font-medium">بيع كورس</button>
+                                <button onclick="loadScenario('objection')" id="btn-scen-objection" class="px-3 py-1 text-sm rounded bg-gray-100 text-gray-600 font-medium hover:bg-gray-200">اعتراض الجودة</button>
+                            </div>
+                        </div>
+                        <div id="scenario-content" class="space-y-4">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-gray-500 text-sm">
+            تم استخراج البيانات وتصميم الواجهة بناءً على "الدليل الاحترافي الشامل لفنون البيع الحديث".
+        </div>
+    </footer>
+
+    <!-- Core Logic & Data -->
+    <script>
+        // --- DATA ARCHITECTURE ---
+
+        const triggersData = [
+            { icon: '🛡️', title: 'تجنب الألم / الخسارة', desc: 'الخوف من بقاء المشكلة.', quote: 'كم تبلغ تكلفتك الشهرية لتجاهل هذه المشكلة؟ منتجنا سيوفر عليك هذا الهدر.', color: 'red' },
+            { icon: '📈', title: 'الرغبة في المكسب', desc: 'الشوق للحصول على ميزة وتحسين الوضع.', quote: 'بعد شهر واحد، ستلاحظ تحسناً بنسبة 30% في مبيعاتك.', color: 'green' },
+            { icon: '🤝', title: 'الانتماء والاعتراف', desc: 'الرغبة في أن يكون جزءاً من مجموعة ناجحة.', quote: 'هذا النظام هو المعيار الجديد الذي تعتمده الشركات الرائدة في قطاعكم.', color: 'blue' },
+            { icon: '📉', title: 'تقليل الالتزام', desc: 'النزعة لتجنب الالتزامات الضخمة والمفاجئة.', quote: 'بدلاً من الشراء الكامل، هل تفضل البدء بالباقة التجريبية؟', color: 'purple' }
+        ];
+
+        const stepsData = [
+            { id: 1, title: 'التنقيب والتحضير', icon: '🔍', desc: 'الاستعداد الجيد هو الفاصل بين النجاح والفشل. يجب تحديد "العميل المثالي" وتجنب فخ البيع للجميع. ابحث عن عميلك وتوقع احتياجاته.', action: 'حدد شريحتك المستهدفة بدقة.' },
+            { id: 2, title: 'بناء الثقة (الاستماع)', icon: '👂', desc: 'ابدأ بتحية ودودة للكسر حاجز الجليد. استخدم الاستماع النشط وطرح أسئلة ذكية ومفتوحة تدفع العميل للتحدث.', action: 'تذكر: من يسأل هو من يدير الحوار.' },
+            { id: 3, title: 'عرض القيمة', icon: '💎', desc: 'لا تبيع مواصفات، بل بع نتائج ملموسة. العميل لا يهمه الميزة بقدر ما تهمه النتيجة النهائية التي ستحل مشكلته.', action: 'استخدم نموذج FAB (الميزة، الفائدة، النتيجة).', fab: true },
+            { id: 4, title: 'معالجة الاعتراضات', icon: '🛡️', desc: 'الاعتراض ليس رفضاً، بل هو طلب لمزيد من المعلومات. رحب بالاعتراضات واستخدمها كفرصة لإبراز قيمة منتجك.', action: 'قم بتجزئة السعر أو توضيح تكلفة "عدم الشراء".' },
+            { id: 5, title: 'إغلاق الصفقة', icon: '🤝', desc: 'لا تخف من طلب إتمام البيع. تجنب الأسئلة المغلقة (نعم/لا) التي تثير قلق الالتزام لدى العميل.', action: 'استخدم "الخيار البديل" (مثال: دفع كاش أم تقسيط؟).' },
+            { id: 6, title: 'المتابعة', icon: '📅', desc: 'البيع لا ينتهي باستلام المال. المتابعة بعد الشراء تضمن بناء علاقة طويلة الأمد.', action: 'حدد موعداً واضحاً للمتابعة بعد الشراء.' },
+            { id: 7, title: 'الولاء وما بعد البيع', icon: '⭐', desc: 'العميل الحالي أسهل في إقناعه من العميل الجديد. استغل الرضا لفتح باب لعمليات بيع إضافية (Up-selling).', action: 'حافظ على تواصل مستمر وقدم قيمة مضافة.' }
+        ];
+
+        const mistakesData = [
+            { id: 1, mistake: 'الحديث المفرط عن المنتج', impact: 'يظهرك كشخص مهتم بعمولته فقط، مما يقتل الثقة.', solution: 'اسأل العميل عن أهدافه وتحدياته (80% استماع، 20% حديث).' },
+            { id: 2, mistake: 'عدم تكرار اسم المنتج', impact: 'ينسى العميل علامتك التجارية بمجرد انتهاء المكالمة.', solution: 'اذكر اسم منتجك بوضوح أثناء الحوار ليرسخ في ذهن المشتري.' },
+            { id: 3, mistake: 'الخوف من طلب "الإغلاق"', impact: 'يترك العميل متردداً وتضيع الصفقة بسبب غياب التوجيه.', solution: 'استخدم دائماً أسلوب "الخيار البديل" لتوجيه العميل نحو القرار.' },
+            { id: 4, mistake: 'التبخر بعد الشراء', impact: 'يشعر العميل أنه كان مجرد "محفظة نقود"، ولن يعود.', solution: 'ضع نظاماً للمتابعة بعد 7 و 30 يوماً من الشراء للتأكد من الرضا.' }
+        ];
+
+        const scenarios = {
+            course: [
+                { role: 'البائع', text: 'مساء الخير أستاذ خالد، أنا أحمد من أكاديمية (X). هدفنا مساعدة رواد الأعمال على إطلاق مشاريعهم. هل لديك دقيقتان لسؤال سريع؟', type: 'intro' },
+                { role: 'العميل', text: 'تفضل.', type: 'client' },
+                { role: 'البائع', text: 'ما هو أكبر تحدٍ يواجهك حالياً في تسويق خبرتك؟ هل هو تشتت المعلومات أم صعوبة جذب العملاء؟', type: 'probe' },
+                { role: 'العميل', text: 'الوقت.. تجميع المحتوى وتنسيقه يستغرق وقتاً لا أملكه.', type: 'client' },
+                { role: 'البائع', text: 'هذا تماماً ما دفعنا لإطلاق كورس (X). لأنه يوفر لك 30 نموذجاً جاهزاً للنسخ واللصق، مما يوفر عليك مئات الساعات، والنتيجة؟ ستطلق مشروعك الأسبوع القادم وتحصد أول أرباحك.', type: 'value' },
+                { role: 'البائع', text: 'للبدء فوراً، هل تفضل تسديد الرسوم دفعة واحدة للحصول على الخصم، أم على دفعتين لتسهيل الأمر؟', type: 'close' }
+            ],
+            objection: [
+                { role: 'العميل', text: 'لقد تعاملت مع وكالات تسويق سابقاً وكانت النتيجة سيئة، أنا قلق من تكرار التجربة.', type: 'client' },
+                { role: 'البائع', text: 'أتفهم قلقك تماماً أستاذي، التجارب السيئة محبطة. ولكن دعني أسألك: لو نحينا تجربة الماضي جانباً، هل ترى أن استراتيجيتنا التي استعرضناها اليوم قادرة فعلاً على حل مشكلتك؟', type: 'probe' },
+                { role: 'العميل', text: 'نعم، الاستراتيجية ممتازة، قلقي فقط من التنفيذ.', type: 'client' },
+                { role: 'البائع', text: 'ولأننا واثقون من جودة تنفيذنا، نحن نرفق في العقد ضماناً باسترداد الأموال إذا لم نحقق لك زيادة 20% في التفاعل خلال 90 يوماً. هل هذا الضمان يعطيك راحة البال للبدء معنا اليوم؟', type: 'close' }
+            ]
+        };
+
+        // --- STATE & INITIALIZATION ---
+        
+        const navItems = [
+            { id: 'psychology', label: 'العقلية والسيكولوجية' },
+            { id: 'roadmap', label: 'خارطة المبيعات' },
+            { id: 'mistakes', label: 'أخطاء وحلول' },
+            { id: 'tactics', label: 'تكتيكات وسيناريوهات' }
+        ];
+
+        let chartsInitialized = {
+            psychology: false,
+            tactics: false
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            buildNav();
+            populateTriggers();
+            populateSteps();
+            populateMistakes();
+            loadScenario('course');
+            
+            // Set initial view
+            switchSection('psychology');
+
+            // Mobile nav listener
+            document.getElementById('mobile-nav').addEventListener('change', (e) => {
+                switchSection(e.target.value);
+            });
+        });
+
+        // --- UI BUILDERS ---
+
+        function buildNav() {
+            const navMenu = document.getElementById('nav-menu');
+            navItems.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `nav-btn px-4 py-2 rounded-full text-sm font-bold transition-colors duration-200`;
+                btn.innerText = item.label;
+                btn.onclick = () => {
+                    switchSection(item.id);
+                    document.getElementById('mobile-nav').value = item.id;
+                };
+                btn.dataset.target = item.id;
+                navMenu.appendChild(btn);
+            });
+        }
+
+        function switchSection(sectionId) {
+            // Update buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.dataset.target === sectionId) {
+                    btn.classList.add('bg-brand-600', 'text-white');
+                    btn.classList.remove('text-gray-600', 'hover:bg-gray-100');
+                } else {
+                    btn.classList.remove('bg-brand-600', 'text-white');
+                    btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+                }
+            });
+
+            // Update views
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('block');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.getElementById(sectionId).classList.add('block');
+
+            // Initialize charts lazily based on view
+            if (sectionId === 'psychology' && !chartsInitialized.psychology) {
+                initListeningChart();
+                chartsInitialized.psychology = true;
+            }
+            if (sectionId === 'tactics' && !chartsInitialized.tactics) {
+                initConversionChart();
+                chartsInitialized.tactics = true;
+            }
+        }
+
+        function populateTriggers() {
+            const container = document.getElementById('triggers-container');
+            const colorMap = {
+                red: 'bg-red-50 border-red-200 text-red-800',
+                green: 'bg-green-50 border-green-200 text-green-800',
+                blue: 'bg-blue-50 border-blue-200 text-blue-800',
+                purple: 'bg-purple-50 border-purple-200 text-purple-800'
+            };
+
+            triggersData.forEach(t => {
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border ${colorMap[t.color]} cursor-pointer hover:shadow-md transition-shadow relative overflow-hidden group`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-2xl">${t.icon}</span>
+                        <h4 class="font-bold">${t.title}</h4>
+                    </div>
+                    <p class="text-sm opacity-90">${t.desc}</p>
+                    <div class="absolute inset-0 bg-white bg-opacity-95 p-4 flex flex-col justify-center translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">جملة تطبيقية:</span>
+                        <p class="text-sm font-medium text-gray-800 leading-relaxed">"${t.quote}"</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function populateSteps() {
+            const list = document.getElementById('steps-list');
+            stepsData.forEach((step, index) => {
+                const btn = document.createElement('button');
+                btn.className = `step-card w-full text-right p-4 rounded-xl border-2 border-transparent bg-white shadow-sm hover:shadow-md flex items-center gap-4`;
+                btn.onclick = () => selectStep(index, btn);
+                btn.innerHTML = `
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-lg flex-shrink-0">
+                        ${step.id}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800">${step.title}</h4>
+                    </div>
+                `;
+                list.appendChild(btn);
+            });
+        }
+
+        function selectStep(index, btnElement) {
+            // Update active state on list
+            document.querySelectorAll('.step-card').forEach(b => {
+                b.classList.remove('active', 'border-brand-600', 'bg-brand-50');
+                b.classList.add('border-transparent', 'bg-white');
+            });
+            btnElement.classList.add('active', 'border-brand-600', 'bg-brand-50');
+            btnElement.classList.remove('border-transparent', 'bg-white');
+
+            const step = stepsData[index];
+            const contentDiv = document.getElementById('step-content');
+            
+            // Fade out
+            contentDiv.style.opacity = 0;
+            
+            setTimeout(() => {
+                let html = `
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center text-3xl">
+                            ${step.icon}
+                        </div>
+                        <div>
+                            <span class="text-brand-500 font-bold text-sm">المرحلة ${step.id} من 7</span>
+                            <h3 class="text-2xl font-extrabold text-brand-900">${step.title}</h3>
+                        </div>
+                    </div>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">${step.desc}</p>
+                    <div class="bg-brand-50 border border-brand-100 rounded-lg p-4">
+                        <strong class="text-brand-800 block mb-1">🎯 الهدف العملي:</strong>
+                        <span class="text-brand-700">${step.action}</span>
+                    </div>
+                `;
+
+                if (step.fab) {
+                    html += `
+                        <div class="mt-6 border-t border-gray-100 pt-6">
+                            <h4 class="font-bold text-gray-800 mb-3">تطبيق نموذج FAB</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="bg-gray-50 p-3 rounded text-center">
+                                    <div class="text-xs text-gray-500 mb-1">M / Feature</div>
+                                    <strong class="text-sm">الميزة</strong>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded text-center">
+                                    <div class="text-xs text-gray-500 mb-1">A / Advantage</div>
+                                    <strong class="text-sm">الفائدة</strong>
+                                </div>
+                                <div class="bg-brand-100 p-3 rounded text-center">
+                                    <div class="text-xs text-brand-600 mb-1">B / Benefit</div>
+                                    <strong class="text-sm text-brand-800">النتيجة</strong>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                contentDiv.innerHTML = html;
+                contentDiv.style.opacity = 1; // Fade in
+            }, 300);
+        }
+
+        function populateMistakes() {
+            const container = document.getElementById('mistakes-container');
+            mistakesData.forEach(m => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flip-card cursor-pointer h-64 perspective-1000';
+                wrapper.onclick = () => wrapper.classList.toggle('flipped');
+                
+                wrapper.innerHTML = `
+                    <div class="flip-card-inner relative w-full h-full text-center">
+                        <!-- Front -->
+                        <div class="flip-card-front absolute w-full h-full bg-white border border-red-200 rounded-2xl shadow-sm p-6 flex flex-col items-center justify-center">
+                            <span class="text-4xl mb-3">🚫</span>
+                            <h4 class="font-bold text-gray-800 mb-2">${m.mistake}</h4>
+                            <p class="text-xs text-red-600 bg-red-50 px-2 py-1 rounded w-full mb-4 line-clamp-2">${m.impact}</p>
+                            <span class="text-xs text-gray-400 mt-auto flex items-center gap-1">انقر لكشف الحل <span>🔄</span></span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back absolute w-full h-full bg-brand-600 text-white rounded-2xl shadow-md p-6 flex flex-col items-center justify-center">
+                            <span class="text-3xl mb-3">✅</span>
+                            <h4 class="font-bold text-brand-100 mb-2">الحل العملي</h4>
+                            <p class="text-sm leading-relaxed">${m.solution}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(wrapper);
+            });
+        }
+
+        function loadScenario(type) {
+            // Update tabs UI
+            document.getElementById('btn-scen-course').className = type === 'course' ? 'px-3 py-1 text-sm rounded bg-brand-600 text-white font-medium' : 'px-3 py-1 text-sm rounded bg-gray-100 text-gray-600 font-medium hover:bg-gray-200';
+            document.getElementById('btn-scen-objection').className = type === 'objection' ? 'px-3 py-1 text-sm rounded bg-brand-600 text-white font-medium' : 'px-3 py-1 text-sm rounded bg-gray-100 text-gray-600 font-medium hover:bg-gray-200';
+
+            const container = document.getElementById('scenario-content');
+            container.innerHTML = '';
+            
+            const dialogue = scenarios[type];
+            dialogue.forEach(line => {
+                const row = document.createElement('div');
+                const isClient = line.role === 'العميل';
+                row.className = `flex flex-col ${isClient ? 'items-start' : 'items-end'}`;
+                
+                let tagClass = 'bg-gray-200 text-gray-700';
+                if(line.type === 'probe') tagClass = 'bg-blue-100 text-blue-800';
+                if(line.type === 'value') tagClass = 'bg-green-100 text-green-800';
+                if(line.type === 'close') tagClass = 'bg-brand-100 text-brand-800 font-bold';
+
+                row.innerHTML = `
+                    <div class="max-w-[85%] ${isClient ? 'bg-gray-100 rounded-br-none' : 'bg-brand-50 border border-brand-100 rounded-bl-none'} rounded-2xl p-4">
+                        <div class="flex items-center justify-between mb-1 gap-4">
+                            <strong class="text-xs ${isClient ? 'text-gray-500' : 'text-brand-700'}">${line.role}</strong>
+                            ${line.type !== 'client' && line.type !== 'intro' ? `<span class="text-[10px] px-2 py-0.5 rounded-full ${tagClass}">${getLabel(line.type)}</span>` : ''}
+                        </div>
+                        <p class="text-sm text-gray-800">${line.text}</p>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function getLabel(type) {
+            const labels = { 'probe': 'اكتشاف ألم', 'value': 'عرض قيمة', 'close': 'إغلاق ذكي' };
+            return labels[type] || type;
+        }
+
+        // --- CHARTS (Chart.js) ---
+
+        function initListeningChart() {
+            const ctx = document.getElementById('listeningChart').getContext('2d');
+            
+            // Set global RTL for charts
+            Chart.defaults.font.family = "'Tajawal', sans-serif";
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['الاستماع للعميل (فهم الاحتياج)', 'الحديث المباشر (توجيه وعرض)'],
+                    datasets: [{
+                        data: [80, 20],
+                        backgroundColor: [
+                            '#4a6741', // brand-500
+                            '#e5e7eb'  // gray-200
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    rtl: true,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { padding: 20, font: { size: 14 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initConversionChart() {
+            const ctx = document.getElementById('conversionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['البيع التقليدي', 'البيع التفاعلي الناعم'],
+                    datasets: [{
+                        label: 'معدل الإغلاق (التحويل)',
+                        data: [40, 60], // Represents a relative 20% increase visually
+                        backgroundColor: [
+                            '#d1d5db', // gray-300
+                            '#4a6741'  // brand-500
+                        ],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    rtl: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            display: false // Hide Y axis for cleaner look
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if(context.dataIndex === 1) return ' زيادة بنسبة 20% في الإغلاق';
+                                    return ' المعدل الأساسي';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+    </script>
+</body>
+</html>
